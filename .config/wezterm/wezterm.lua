@@ -10,7 +10,7 @@ local config  = wezterm.config_builder()
 --  USER TOGGLES  (the things you are most likely to want to change)
 -- ============================================================================
 local use_tabs       = false        -- true = show tab bar, false = tabs disabled
-local start_mode     = 'maximized'  -- 'maximized' (respects WM) | 'fullscreen' | 'normal'
+local start_mode     = 'fullscreen'  -- 'maximized' (respects WM) | 'fullscreen' | 'normal'
 local use_wayland    = false        -- false = run via XWayland so KWin draws the
                                     --   titlebar and applies its window rules.
                                     -- true  = native Wayland (client-side decorations)
@@ -21,7 +21,7 @@ local follow_plasma  = true         -- true = build colours from Plasma's color 
 -- ============================================================================
 config.enable_wayland            = use_wayland
 config.scrollback_lines          = 10000
-config.audible_bell              = 'Disabled'
+config.audible_bell              = 'SystemBeep'
 config.check_for_updates         = false
 config.automatically_reload_config = true
 config.adjust_window_size_when_changing_font_size = false  -- keep window size when zooming
@@ -235,7 +235,7 @@ config.keys = {
   { key = 'F11', mods = 'NONE', action = act.ToggleFullScreen },
 
   -- Close the terminal (quits WezTerm and all its windows, no confirmation)
-  { key = 'q', mods = 'SUPER', action = act.QuitApplication },
+  { key = 'q', mods = 'SUPER', action = act.CloseCurrentPane { confirm = false } },
 }
 
 -- Tab shortcuts are only added when tabs are enabled
