@@ -101,7 +101,7 @@ distribution () {
             gentoo)
                 dtype="gentoo"
                 ;;
-            arch|manjaro)
+            arch|manjaro|artix)
                 dtype="arch"
                 ;;
             slackware)

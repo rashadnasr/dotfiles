@@ -50,6 +50,8 @@ eval "$(fzf --zsh)"
 # Run fastfetch if exists on the system
 #[ -f /usr/bin/fastfetch ] && fastfetch
 
+# setup thefuck
+[ -f "/usr/bin/fuck" ] && eval $(thefuck --alias)
 
 #######################################################
 # General
@@ -181,4 +183,9 @@ if [ -f "${SSH_ENV}" ]; then
 else
     start_agent
 fi
+
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/rashad/.lmstudio/bin"
+# End of LM Studio CLI section
 
